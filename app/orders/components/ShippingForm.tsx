@@ -21,7 +21,7 @@ export default function ShippingForm() {
         placeholder="주소"
         className="mt-1 w-full rounded-md border px-3 py-2"
       />
-      <label className="mt-3 block text-sm font-semibold">상제 주소</label>
+      <label className="mt-3 block text-sm font-semibold">상세 주소</label>
       <input
         type="text"
         placeholder="동, 호수"

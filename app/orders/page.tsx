@@ -1,7 +1,10 @@
+"use client";
+
 import OrderItemList from "./components/OrderItemList";
 import PaymentSummary from "./components/PaymentSummary";
 import ShippingForm from "./components/ShippingForm";
 import { OrderItem } from "./lib/types";
+import { useState } from "react";
 
 export default function OrderPage() {
   const items: OrderItem[] = [
@@ -22,6 +25,13 @@ export default function OrderPage() {
       volume_ml: 30,
     },
   ];
+
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    adress: "",
+    detail: "",
+  });
   const totalPrice = items.reduce(
     (sum, item) => sum + item.unit_price * item.quantity,
     0,
