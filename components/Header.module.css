@@ -1,0 +1,29 @@
+@reference "../app/globals.css";
+
+.header {
+  @apply w-full bg-white border-b border-gray-200;
+}
+
+.inner {
+  @apply max-w-7xl mx-auto flex h-20 items-center justify-between px-6 md:px-16;
+}
+
+.logo {
+  @apply text-2xl font-bold text-neutral-900;
+}
+
+.nav {
+  @apply flex items-center gap-4 md:gap-6 text-sm text-neutral-800;
+}
+
+.link {
+  @apply transition-colors hover:text-gray-400;
+}
+
+.logoutForm {
+  @apply flex;
+}
+
+.logoutButton {
+  @apply cursor-pointer rounded-full border border-gray-300 px-3 py-1.5 text-sm text-neutral-800 transition-colors hover:border-gray-400 hover:bg-gray-50;
+}

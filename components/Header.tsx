@@ -1,29 +1,45 @@
-function Header() {
-    return (
-        <header className="w-full bg-white border-b border-gray-200">
-            <div className="max-w-7xl mx-auto flex h-20 items-center justify-between px-6 md:px-16">
-                {/* 왼쪽 로고 */}
-                <a href="/" className="text-2xl font-bold text-neutral-900">
-                    홈
-                </a>
+import { logoutUser } from "@/app/users/action";
+import { cookies } from "next/headers";
+import styles from "./Header.module.css";
+async function Header() {
+  const cookie = await cookies();
 
-                {/* 오른쪽 메뉴 */}
-                <nav className="flex items-center gap-4 md:gap-6 text-sm text-neutral-800">
-                    <a href="/search" className="transition-colors hover:text-gray-400">
-                        검색
-                    </a>
+  return (
+    <header className={styles.header}>
+      <div className={styles.inner}>
+        {/* 왼쪽 로고 */}
+        <a href="/" className={styles.logo}>
+          홈
+        </a>
 
-                    <a href="/login" className="transition-colors hover:text-gray-400">
-                        로그인
-                    </a>
-
-                    <a href="/cart" className="transition-colors hover:text-gray-400">
-                        장바구니
-                    </a>
-                </nav>
-            </div>
-        </header>
-    );
+        {/* 오른쪽 메뉴 */}
+        <nav className={styles.nav}>
+          <a href="/search" className={styles.link}>
+            검색
+          </a>
+          {!cookie.get("userEmail") ? (
+            <a href="/users" className={styles.link}>
+              로그인
+            </a>
+          ) : (
+            <>
+              <a href="#" className={styles.link}>
+                내 정보
+              </a>
+              <form action={logoutUser} className={styles.logoutForm}>
+                <button type="submit" className={styles.logoutButton}>
+                  로그아웃
+                </button>
+              </form>
+            </>
+          )}
+          <a href="/cart" className={styles.link}>
+            장바구니
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
 }
 
 export default Header;

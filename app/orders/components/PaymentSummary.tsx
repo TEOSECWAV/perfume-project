@@ -1,7 +1,13 @@
 "use client";
 import { useState } from "react";
 
-export default function PaymentSummary({ totalPrice }: { totalPrice: number }) {
+export default function PaymentSummary({
+  totalPrice,
+  validate,
+}: {
+  totalPrice: number;
+  validate: () => boolean;
+}) {
   const shippingFee = 0;
   const [pay, setPay] = useState(false);
   return (
@@ -26,7 +32,10 @@ export default function PaymentSummary({ totalPrice }: { totalPrice: number }) {
       </div>
       <button
         disabled={pay}
-        onClick={() => setPay(true)}
+        onClick={() => {
+          if (!validate()) return;
+          setPay(true);
+        }}
         className="mt-4 w-full rounded-md bg-gray-800 py-3 font-semibold text-white
         disabled:bg-gray-400"
       >

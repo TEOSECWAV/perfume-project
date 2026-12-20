@@ -1,12 +1,9 @@
-"use client";
-
-import OrderItemList from "./components/OrderItemList";
-import PaymentSummary from "./components/PaymentSummary";
-import ShippingForm from "./components/ShippingForm";
 import { OrderItem } from "./lib/types";
-import { useState } from "react";
+import { pool } from "@/lib/db";
+import { cookies } from "next/headers";
+import OrderClient from "./components/OrderClient";
 
-export default function OrderPage() {
+export default async function OrderPage() {
   const items: OrderItem[] = [
     {
       product_id: 1,
@@ -26,29 +23,18 @@ export default function OrderPage() {
     },
   ];
 
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    adress: "",
-    detail: "",
-  });
   const totalPrice = items.reduce(
     (sum, item) => sum + item.unit_price * item.quantity,
     0,
   );
+  const cookie = await cookies();
+  const email = cookie.get("userEmail")?.value;
 
-  return (
-    <main className="mx-auto max-w-5xl p-6">
-      <h1 className="text-2xl font-bold">주문서</h1>
-      <div className="mt-6 grid grid-cols-5 gap-6">
-        <div className="col-span-3">
-          <OrderItemList items={items} />
-          <ShippingForm />
-        </div>
-        <div className="col-span-2">
-          <PaymentSummary totalPrice={totalPrice} />
-        </div>
-      </div>
-    </main>
+  const result = await pool.query(
+    "SELECT name, phone, address FROM users WHERE email = $1",
+    [email],
   );
+  const user = result.rows[0];
+
+  return <OrderClient items={items} totalPrice={totalPrice} user={user} />;
 }
