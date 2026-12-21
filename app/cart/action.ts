@@ -14,7 +14,7 @@ async function getEmail() {
 export async function getCart() {
   const email = await getEmail();
   const result = await pool.query(
-    `SELECT c.cart_id, p.product_name, p.brand, p.price,
+    `SELECT c.cart_id, p.product_id, p.product_name, p.brand, p.price,
             p.volume_ml, p.image_url, c.quantity
        FROM users u
        JOIN cart c     ON c.user_id = u.user_id
@@ -30,8 +30,7 @@ export async function changeQuantity(cartId: number, delta: 1 | -1) {
   const email = await getEmail();
   if (delta !== 1 && delta !== -1) return;
   await pool.query(
-    `UPDATE cart
-        SET quantity = GREATEST(1, quantity + $1)
+    `UPDATE cart SET quantity = GREATEST(1, quantity + $1)
       WHERE cart_id = $2
         AND user_id = (SELECT user_id FROM users WHERE email = $3)`,
     [delta, cartId, email],
@@ -70,4 +69,31 @@ export async function addToCart(productId: number) {
     [productId, email],
   );
   revalidatePath("/", "layout");
+}
+
+export async function saveRecent(productId: number) {
+  const store = await cookies();
+  const prev = store.get("recentProducts")?.value.split(",").map(Number) ?? [];
+  const next = [productId, ...prev.filter((id) => id !== productId)].slice(
+    0,
+    4,
+  );
+  store.set("recentProducts", next.join(","), {
+    maxAge: 60 * 60 * 24 * 30,
+    path: "/",
+  });
+}
+
+export async function getRecent() {
+  const value = (await cookies()).get("recentProducts")?.value;
+  const ids = value?.split(",").map(Number).filter(Number.isInteger) ?? [];
+  if (ids.length === 0) return [];
+  const result = await pool.query(
+    `SELECT product_id, product_name, brand, price, volume_ml, image_url
+       FROM products
+      WHERE product_id = ANY($1::int[])
+      ORDER BY array_position($1::int[], product_id)`,
+    [ids],
+  );
+  return result.rows;
 }
