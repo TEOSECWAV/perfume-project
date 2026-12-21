@@ -57,7 +57,11 @@
 }
 
 .buttonRow {
-  @apply mt-8 flex justify-end;
+  @apply mt-8 flex justify-start gap-2;
+}
+
+.deleteButton {
+  @apply cursor-pointer rounded-lg border border-red-200 bg-white px-5 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:border-red-300 hover:bg-red-50;
 }
 
 .button {
@@ -87,6 +91,48 @@
 
 .formButtons {
   @apply mt-4 flex justify-end gap-2;
+}
+
+/* 확인 모달 */
+.modalOverlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6;
+}
+
+.modal {
+  @apply relative w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl;
+}
+
+.modalClose {
+  @apply absolute top-4 right-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-xl leading-none text-gray-400 transition-colors hover:bg-gray-100 hover:text-neutral-900;
+}
+
+.modalTitle {
+  @apply mb-3 pr-8 text-lg font-bold text-neutral-900;
+}
+
+.modalText {
+  @apply text-sm leading-relaxed text-gray-600;
+}
+
+.modalButtons {
+  @apply mt-6 flex gap-2;
+}
+
+.modalCancel {
+  @apply flex-1 cursor-pointer rounded-lg border border-gray-300 bg-white py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-gray-50;
+}
+
+.modalConfirm {
+  @apply flex-1 cursor-pointer rounded-lg bg-neutral-900 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700;
+}
+
+/* 탈퇴 모달 */
+.modalBorder {
+  @apply border border-neutral-900;
+}
+
+.modalDelete {
+  @apply flex-1 cursor-pointer rounded-lg bg-red-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700;
 }
 
 .cancelButton {

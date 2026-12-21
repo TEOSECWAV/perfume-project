@@ -1,4 +1,5 @@
 import styles from "@/app/users/mypage/mypage.module.css";
+import DeleteUserModal from "@/components/users/DeleteUserModal";
 import { pool } from "@/lib/db";
 import { cookies } from "next/headers";
 import Link from "next/link";
@@ -47,6 +48,7 @@ export default async function Mypage() {
         <Link href={"/users/mypage/edit"} className={styles.button}>
           정보 수정
         </Link>
+        <DeleteUserModal />
       </div>
     </>
   );
