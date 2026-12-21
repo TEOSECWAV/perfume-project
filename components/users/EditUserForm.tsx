@@ -92,10 +92,11 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           type="submit"
           className={styles.button}
           disabled={
-            name === user.name &&
-            phone === user.phone &&
-            address === user.address &&
-            (addressDetail ?? "") === (user.address_detail ?? "")
+            (name === user.name &&
+              phone === user.phone &&
+              address === user.address &&
+              (addressDetail ?? "") === (user.address_detail ?? "")) ||
+            phone.length !== 11
           }
         >
           저장

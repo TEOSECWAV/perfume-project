@@ -155,7 +155,6 @@ export default function Join({ action }: UserFormProps) {
               type="tel"
               autoComplete="tel"
               placeholder="01000000000"
-              minLength={11}
               maxLength={11}
               value={phone}
               onChange={(e) => {
@@ -163,7 +162,6 @@ export default function Join({ action }: UserFormProps) {
                 setPhone(result);
               }}
               className={styles.input}
-              required
             />
           </div>
 
@@ -198,7 +196,9 @@ export default function Join({ action }: UserFormProps) {
           <button
             type="submit"
             className={styles.button}
-            disabled={!emailChecked || !name || !password || !passwordConfirm || !phone || !address ? true : false}
+            disabled={
+              !emailChecked || !name || !password || !passwordConfirm || phone.length !== 11 || !address ? true : false
+            }
           >
             가입하기
           </button>
