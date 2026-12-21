@@ -1,7 +1,7 @@
-import { OrderItem } from "./lib/types";
+import { OrderItem } from "@/app/orders/lib/types";
 import { pool } from "@/lib/db";
 import { cookies } from "next/headers";
-import OrderClient from "./components/OrderClient";
+import OrderClient from "@/components/orders/OrderClient";
 
 export default async function OrderPage() {
   const items: OrderItem[] = [
@@ -31,7 +31,7 @@ export default async function OrderPage() {
   const email = cookie.get("userEmail")?.value;
 
   const result = await pool.query(
-    "SELECT name, phone, address FROM users WHERE email = $1",
+    "SELECT name, phone, address, address_detail FROM users WHERE email = $1",
     [email],
   );
   const user = result.rows[0];

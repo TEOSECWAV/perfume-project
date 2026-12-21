@@ -11,10 +11,12 @@ export type OrderUser = {
   name: string;
   phone: string | null;
   address: string | null;
+  address_detail: string;
 };
 
 export type OrderForm = {
+  name: string;
   phone: string;
   address: string;
-  detail: string;
+  address_detail: string;
 };

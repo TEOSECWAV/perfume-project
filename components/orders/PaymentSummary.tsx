@@ -1,15 +1,22 @@
 "use client";
 import { useState } from "react";
-
+import { useRouter } from "next/navigation";
+import { OrderItem, OrderForm } from "@/app/orders/lib/types";
+import createOrder from "@/app/orders/action";
 export default function PaymentSummary({
   totalPrice,
   validate,
+  form,
+  items,
 }: {
   totalPrice: number;
   validate: () => boolean;
+  form: OrderForm;
+  items: OrderItem[];
 }) {
   const shippingFee = 0;
   const [pay, setPay] = useState(false);
+  const router = useRouter();
   return (
     <section className="rounded-lg bg-gray-100 p-4">
       <h2 className="font-semibold">결제 금액</h2>
@@ -32,9 +39,11 @@ export default function PaymentSummary({
       </div>
       <button
         disabled={pay}
-        onClick={() => {
+        onClick={async () => {
           if (!validate()) return;
           setPay(true);
+          const orderId = await createOrder(form, items);
+          router.push("/orders/order-complete/" + orderId);
         }}
         className="mt-4 w-full rounded-md bg-gray-800 py-3 font-semibold text-white
         disabled:bg-gray-400"

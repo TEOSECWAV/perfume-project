@@ -1,4 +1,4 @@
-import { OrderItem } from "../lib/types";
+import { OrderItem } from "@/app/orders/lib/types";
 
 export default function OrderItemList({ items }: { items: OrderItem[] }) {
   return (
