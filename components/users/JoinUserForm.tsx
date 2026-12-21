@@ -206,7 +206,7 @@ export default function Join({ action }: UserFormProps) {
 
         <p className={styles.footer}>
           이미 계정이 있으신가요?
-          <a href={"/"} className={styles.link}>
+          <a href={"/users"} className={styles.link}>
             로그인
           </a>
         </p>
