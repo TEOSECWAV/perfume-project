@@ -23,7 +23,7 @@ async function Header() {
             </a>
           ) : (
             <>
-              <a href="#" className={styles.link}>
+              <a href="/users/mypage" className={styles.link}>
                 내 정보
               </a>
               <form action={logoutUser} className={styles.logoutForm}>

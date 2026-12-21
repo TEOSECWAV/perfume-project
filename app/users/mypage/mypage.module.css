@@ -1,0 +1,65 @@
+@reference "../../globals.css";
+
+/* 전체 틀 */
+.wrapper {
+  @apply w-full flex-1 bg-gray-50 px-6 py-10 md:px-16;
+}
+
+.container {
+  @apply mx-auto flex max-w-7xl flex-col gap-6 md:flex-row;
+}
+
+/* 왼쪽 메뉴 */
+.sidebar {
+  @apply w-full shrink-0 rounded-2xl border border-gray-200 bg-white p-6 md:w-60;
+}
+
+.sidebarTitle {
+  @apply mb-4 text-lg font-bold text-neutral-900;
+}
+
+.menu {
+  @apply flex flex-row flex-wrap gap-2 md:flex-col md:gap-1;
+}
+
+.menuLink {
+  @apply block rounded-lg px-3 py-2 text-sm text-neutral-700 transition-colors hover:bg-gray-100 hover:text-neutral-900;
+}
+
+.menuLinkActive {
+  @apply bg-neutral-900 font-semibold text-white hover:bg-neutral-900 hover:text-white;
+}
+
+/* 오른쪽 내용 */
+.content {
+  @apply flex-1 rounded-2xl border border-gray-200 bg-white p-6 md:p-8;
+}
+
+.contentTitle {
+  @apply mb-6 border-b border-gray-200 pb-4 text-xl font-bold text-neutral-900;
+}
+
+/* 회원정보 목록 */
+.infoList {
+  @apply flex flex-col;
+}
+
+.infoRow {
+  @apply flex items-center border-b border-gray-100 py-4 text-sm last:border-b-0;
+}
+
+.infoLabel {
+  @apply w-28 shrink-0 text-gray-500;
+}
+
+.infoValue {
+  @apply text-neutral-900;
+}
+
+.buttonRow {
+  @apply mt-8 flex justify-end;
+}
+
+.button {
+  @apply cursor-pointer rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700;
+}
