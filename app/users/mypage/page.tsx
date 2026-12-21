@@ -12,8 +12,8 @@ export default async function Mypage() {
   }
 
   const result = await pool.query(
-    "SELECT email, phone, name, address, address_detail FROM public.users WHERE email = $1",
-    [userEmail],
+    "SELECT email, phone, name, address, address_detail FROM public.users WHERE email = $1 AND status = $2",
+    [userEmail, "ACTIVE"],
   );
   return (
     <>

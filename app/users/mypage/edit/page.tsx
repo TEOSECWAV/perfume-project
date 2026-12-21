@@ -13,8 +13,8 @@ export default async function Edit() {
   }
 
   const result = await pool.query(
-    "SELECT email, name, phone, address, address_detail FROM public.users WHERE email = $1",
-    [userEmail],
+    "SELECT email, name, phone, address, address_detail FROM public.users WHERE email = $1 AND status = $2",
+    [userEmail, "ACTIVE"],
   );
   return (
     <>
