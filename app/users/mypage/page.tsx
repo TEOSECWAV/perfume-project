@@ -1,12 +1,19 @@
 import styles from "@/app/users/mypage/mypage.module.css";
 import { pool } from "@/lib/db";
 import { cookies } from "next/headers";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 export default async function Mypage() {
   const cookie = await cookies();
   const userEmail = cookie.get("userEmail")?.value;
-  const result = await pool.query("SELECT email, phone, name, address, birth_date FROM public.users WHERE email = $1", [
-    userEmail,
-  ]);
+  if (!userEmail) {
+    redirect("/users");
+  }
+
+  const result = await pool.query(
+    "SELECT email, phone, name, address, address_detail FROM public.users WHERE email = $1",
+    [userEmail],
+  );
   return (
     <>
       <h1 className={styles.contentTitle}>회원정보</h1>
@@ -28,12 +35,18 @@ export default async function Mypage() {
           <dt className={styles.infoLabel}>주소</dt>
           <dd className={styles.infoValue}>{result.rows[0].address}</dd>
         </div>
+        {result.rows[0].address_detail && (
+          <div className={styles.infoRow}>
+            <dt className={styles.infoLabel}>상세 주소</dt>
+            <dd className={styles.infoValue}>{result.rows[0].address_detail}</dd>
+          </div>
+        )}
       </dl>
 
       <div className={styles.buttonRow}>
-        <button type="button" className={styles.button}>
+        <Link href={"/users/mypage/edit"} className={styles.button}>
           정보 수정
-        </button>
+        </Link>
       </div>
     </>
   );
