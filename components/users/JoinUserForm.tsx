@@ -156,8 +156,12 @@ export default function Join({ action }: UserFormProps) {
               autoComplete="tel"
               placeholder="01000000000"
               minLength={11}
+              maxLength={11}
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => {
+                const result = e.target.value.replace(/[^0-9]/g, "");
+                setPhone(result);
+              }}
               className={styles.input}
               required
             />

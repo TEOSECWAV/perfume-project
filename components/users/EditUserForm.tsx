@@ -50,7 +50,11 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           placeholder="01000000000"
           className={styles.input}
           value={phone}
-          onChange={(e) => setPhone(e.target.value)}
+          maxLength={11}
+          onChange={(e) => {
+            const result = e.target.value.replace(/[^0-9]/g, "");
+            setPhone(result);
+          }}
         />
       </div>
 
