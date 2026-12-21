@@ -14,7 +14,7 @@ async function Header() {
 
         {/* 오른쪽 메뉴 */}
         <nav className={styles.nav}>
-          <a href="/search" className={styles.link}>
+          <a href="/products/brand" className={styles.link}>
             검색
           </a>
           {!cookie.get("userEmail") ? (
