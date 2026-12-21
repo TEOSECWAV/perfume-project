@@ -14,6 +14,7 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
   const [phone, setPhone] = useState(user.phone);
   const [address, setAddress] = useState(user.address);
   const [addressDetail, setAddressDetail] = useState(user.address_detail);
+  const [isOpen, setIsopen] = useState(false);
   return (
     <form className={styles.form} action={action}>
       <div className={styles.field}>
@@ -89,8 +90,9 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           취소
         </Link>
         <button
-          type="submit"
+          type="button"
           className={styles.button}
+          onClick={() => setIsopen(true)}
           disabled={
             (name === user.name &&
               phone === user.phone &&
@@ -102,6 +104,39 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           저장
         </button>
       </div>
+      {isOpen && (
+        <div className={styles.modalOverlay} onClick={() => setIsopen(false)}>
+          <div
+            className={styles.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" className={styles.modalClose} aria-label="닫기" onClick={() => setIsopen(false)}>
+              ×
+            </button>
+
+            <h2 id="modalTitle" className={styles.modalTitle}>
+              회원정보를 수정하시겠어요?
+            </h2>
+            <p className={styles.modalText}>
+              입력하신 내용으로 회원정보가 변경돼요.
+              <br />
+              수정을 마치면 변경된 정보가 바로 반영돼요.
+            </p>
+
+            <div className={styles.modalButtons}>
+              <button type="button" className={styles.modalCancel} onClick={() => setIsopen(false)}>
+                취소
+              </button>
+              <button type="submit" className={styles.modalConfirm}>
+                수정하기
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </form>
   );
 }
