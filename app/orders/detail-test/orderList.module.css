@@ -1,0 +1,63 @@
+@reference "../../globals.css";
+
+/* 테스트용 바깥 틀 (마이페이지로 옮기면 지워요) */
+.page {
+  @apply mx-auto w-full max-w-3xl p-6;
+}
+
+.title {
+  @apply mb-6 text-2xl font-bold text-neutral-900;
+}
+
+.empty {
+  @apply py-16 text-center text-gray-500;
+}
+
+.list {
+  @apply flex flex-col gap-5;
+}
+
+/* 주문 카드 */
+.card {
+  @apply rounded-xl border border-gray-200 bg-white px-7 py-6;
+}
+
+.head {
+  @apply mb-4 flex items-center justify-between;
+}
+
+.orderInfo {
+  @apply flex gap-3 font-bold text-neutral-900;
+}
+
+.badge {
+  @apply rounded-full bg-neutral-800 px-4 py-1 text-sm font-semibold text-white;
+}
+
+.body {
+  @apply flex items-center gap-4;
+}
+
+.thumb {
+  @apply flex size-16 shrink-0 items-center justify-center overflow-hidden bg-gray-300 text-xs text-gray-500;
+}
+
+.thumbImg {
+  @apply size-full object-cover;
+}
+
+.info {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.name {
+  @apply font-bold text-neutral-900;
+}
+
+.price {
+  @apply text-neutral-700;
+}
+
+.detailButton {
+  @apply shrink-0 rounded-lg border border-neutral-900 bg-white px-6 py-2.5 text-sm font-bold text-neutral-900 transition-colors hover:bg-gray-50;
+}
