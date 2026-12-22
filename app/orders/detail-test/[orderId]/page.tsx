@@ -9,8 +9,14 @@ const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 const LIST_URL = "/orders/detail-test";
 const formatDate = (d: Date) =>
   d
-    .toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" })
-    .replaceAll("-", ".");
+    .toLocaleDateString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+    .replace(/\. /g, ".")
+    .replace(/\.$/, "");
 
 const STATUS_LABEL: Record<string, string> = {
   PAID: "결제완료",

@@ -1,0 +1,53 @@
+@reference "../../../globals.css";
+
+.main {
+  @apply mx-auto w-full max-w-5xl p-6 text-center;
+}
+
+.title {
+  @apply mt-16 text-3xl font-bold;
+}
+
+.orderNo {
+  @apply mt-3 text-gray-600;
+}
+
+.card {
+  @apply mx-auto mt-8 flex w-full max-w-3xl flex-col gap-4 rounded-xl bg-neutral-100 p-8 text-left;
+}
+
+.row {
+  @apply flex items-center justify-between gap-4;
+}
+
+.label {
+  @apply shrink-0 text-lg text-zinc-600;
+}
+
+.value {
+  @apply text-lg font-bold text-neutral-800;
+}
+
+.valueRight {
+  @apply min-w-0 wrap-break-word text-right;
+}
+
+.divider {
+  @apply h-px w-full bg-zinc-300;
+}
+
+.total {
+  @apply text-2xl font-bold text-neutral-800 sm:text-3xl;
+}
+
+.actions {
+  @apply mt-6 flex flex-col justify-center gap-3 sm:flex-row;
+}
+
+.outlineButton {
+  @apply rounded-md border border-gray-800 px-16 py-3 font-semibold;
+}
+
+.fillButton {
+  @apply rounded-md bg-gray-800 px-16 py-3 font-semibold text-white;
+}

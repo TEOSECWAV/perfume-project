@@ -1,5 +1,6 @@
 "use client";
 import { OrderUser, OrderForm } from "@/app/orders/lib/types";
+import styles from "./styles/ShippingForm.module.css";
 
 function addHyphen(digits: string) {
   if (digits.length <= 3) return digits;
@@ -19,22 +20,20 @@ export default function ShippingForm({
   setErrors: (errors: OrderForm) => void;
 }) {
   return (
-    <section className="mt-6 rounded-lg border p-4">
-      <h2 className="font-semibold">배송 정보</h2>
+    <section className={styles.section}>
+      <h2 className={styles.title}>배송 정보</h2>
 
-      <label className="mt-3 block text-sm font-semibold">받는 사람</label>
+      <label className={styles.label}>받는 사람</label>
       <input
         id="ship-name"
         type="text"
         placeholder="이름"
         value={form.name}
         onChange={(e) => setForm({ ...form, name: e.target.value })}
-        className={`mt-1 w-full rounded-md border px-3 py-2 ${errors.name ? "border-red-600" : ""}`}
+        className={`${styles.input} ${errors.name ? styles.inputError : ""}`}
       />
-      {errors.name && (
-        <p className="mt-1 text-xs text-red-600">{errors.name}</p>
-      )}
-      <label className="mt-3 block text-sm font-semibold">연락처</label>
+      {errors.name && <p className={styles.error}>{errors.name}</p>}
+      <label className={styles.label}>연락처</label>
       <input
         id="ship-phone"
         type="tel"
@@ -47,32 +46,26 @@ export default function ShippingForm({
           });
           setErrors({ ...errors, phone: "" });
         }}
-        className={`mt-1 w-full rounded-md border px-3 py-2 ${errors.phone ? "border-red-600" : ""}`}
+        className={`${styles.input} ${errors.phone ? styles.inputError : ""}`}
       />
-      {errors.phone && (
-        <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
-      )}
-      <label className="mt-3 block text-sm font-semibold">주소</label>
+      {errors.phone && <p className={styles.error}>{errors.phone}</p>}
+      <label className={styles.label}>주소</label>
       <input
         id="ship-address"
         type="text"
         placeholder="주소"
         value={form.address}
         onChange={(e) => setForm({ ...form, address: e.target.value })}
-        className={`mt-1 w-full rounded-md border px-3 py-2 ${errors.address ? "border-red-600" : ""}`}
+        className={`${styles.input} ${errors.address ? styles.inputError : ""}`}
       />
-      {errors.address && (
-        <p className="mt-1 text-xs text-red-600">{errors.address}</p>
-      )}
-      <label className="mt-3 block text-sm font-semibold">
-        상세 주소 (선택)
-      </label>
+      {errors.address && <p className={styles.error}>{errors.address}</p>}
+      <label className={styles.label}>상세 주소 (선택)</label>
       <input
         type="text"
         placeholder="동, 호수"
         value={form.address_detail}
         onChange={(e) => setForm({ ...form, address_detail: e.target.value })}
-        className={`mt-1 w-full rounded-md border px-3 py-2 ${errors.address_detail ? "border-red-600" : ""}`}
+        className={`${styles.input} ${errors.address_detail ? styles.inputError : ""}`}
       />
     </section>
   );

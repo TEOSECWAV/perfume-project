@@ -171,7 +171,9 @@ export default function CartView({ items }: { items: CartItem[] }) {
           <button
             className="h-14 bg-zinc-800 rounded-lg text-white text-lg font-bold disabled:opacity-40"
             disabled={isPending || selected.length === 0}
-            onClick={() => router.push(`/order?items=${selectedIds.join(",")}`)}
+            onClick={() =>
+              router.push(`/orders?cartIds=${selectedIds.join(",")}`)
+            }
           >
             주문하기
           </button>
