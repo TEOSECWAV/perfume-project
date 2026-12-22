@@ -1,0 +1,27 @@
+@reference "../../app/globals.css";
+
+.dialog {
+  @apply m-auto w-[calc(100%_-_2rem)] max-w-[1200px] overflow-y-auto overscroll-contain rounded-lg bg-white px-6 pb-6 pt-0 backdrop:bg-black/50;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 4.5rem;
+}
+
+.header {
+  @apply sticky top-0 z-10 flex justify-end border-b border-neutral-200 bg-white py-3;
+}
+
+.closeButton {
+  @apply inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 text-sm font-semibold text-neutral-800 shadow-sm transition-colors;
+}
+
+.closeButton:hover {
+  @apply border-neutral-800 bg-neutral-800 text-white;
+}
+
+.closeButton:focus-visible {
+  @apply outline-2 outline-offset-2 outline-neutral-800;
+}
+
+.dialog::backdrop {
+  @apply bg-black/50;
+}
