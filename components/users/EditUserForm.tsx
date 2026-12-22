@@ -2,11 +2,12 @@
 import { User } from "@/app/users/lib/types";
 import styles from "@/app/users/mypage/mypage.module.css";
 import Link from "next/link";
-import { useState } from "react";
+import { useActionState, useState } from "react";
+import EditUserModal from "./EditUserModal";
 
 type UserInfoProps = {
   user: User;
-  action: (formData: FormData) => Promise<void>;
+  action: (prev: string, formData: FormData) => Promise<string>;
 };
 
 export default function UpdateUser({ user, action }: UserInfoProps) {
@@ -15,8 +16,15 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
   const [address, setAddress] = useState(user.address);
   const [addressDetail, setAddressDetail] = useState(user.address_detail);
   const [isOpen, setIsopen] = useState(false);
+  const [state, formAction] = useActionState(action, "");
   return (
-    <form className={styles.form} action={action}>
+    <form
+      className={styles.form}
+      action={(formData) => {
+        setIsopen(false);
+        formAction(formData);
+      }}
+    >
       <div className={styles.field}>
         <label htmlFor="email" className={styles.label}>
           이메일
@@ -68,7 +76,7 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           name="address"
           type="text"
           autoComplete="address-line1"
-          placeholder="기본 주소"
+          placeholder="주소 (예: 서울시 강남구 테헤란로 000)"
           className={styles.input}
           value={address}
           onChange={(e) => setAddress(e.target.value)}
@@ -78,13 +86,13 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           name="addressDetail"
           type="text"
           autoComplete="address-line2"
-          placeholder="상세 주소 (동, 호수)"
+          placeholder="상세 주소 (예: 000동 000호)"
           className={styles.input}
           value={addressDetail ?? ""}
           onChange={(e) => setAddressDetail(e.target.value)}
         />
       </div>
-
+      <p className={styles.error}>{state}</p>
       <div className={styles.formButtons}>
         <Link href="/users/mypage" className={styles.cancelButton}>
           취소
@@ -104,39 +112,7 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           저장
         </button>
       </div>
-      {isOpen && (
-        <div className={styles.modalOverlay} onClick={() => setIsopen(false)}>
-          <div
-            className={styles.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modalTitle"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button type="button" className={styles.modalClose} aria-label="닫기" onClick={() => setIsopen(false)}>
-              ×
-            </button>
-
-            <h2 id="modalTitle" className={styles.modalTitle}>
-              회원정보를 수정하시겠어요?
-            </h2>
-            <p className={styles.modalText}>
-              입력하신 내용으로 회원정보가 변경돼요.
-              <br />
-              수정을 마치면 변경된 정보가 바로 반영돼요.
-            </p>
-
-            <div className={styles.modalButtons}>
-              <button type="button" className={styles.modalCancel} onClick={() => setIsopen(false)}>
-                취소
-              </button>
-              <button type="submit" className={styles.modalConfirm}>
-                수정하기
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {isOpen && <EditUserModal onClose={() => setIsopen(false)} />}
     </form>
   );
 }

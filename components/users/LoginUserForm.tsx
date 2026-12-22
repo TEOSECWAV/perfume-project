@@ -65,7 +65,7 @@ export default function Login({ action }: UserFormProps) {
         </form>
 
         <p className={styles.footer}>
-          계정이 없으신가요?
+          아직 회원이 아닌가요?
           <Link href="/users/join" className={styles.link}>
             회원가입
           </Link>

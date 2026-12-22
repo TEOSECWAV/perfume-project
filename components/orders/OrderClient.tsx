@@ -5,6 +5,7 @@ import PaymentSummary from "@/components/orders/PaymentSummary";
 import ShippingForm from "@/components/orders/ShippingForm";
 import { OrderItem, OrderUser } from "@/app/orders/lib/types";
 import { useState } from "react";
+import styles from "./styles/OrderClient.module.css";
 
 export default function OrderClient({
   items,
@@ -58,10 +59,10 @@ export default function OrderClient({
     );
   }
   return (
-    <main className="mx-auto w-full max-w-6xl p-6">
-      <h1 className="text-2xl font-bold">주문서</h1>
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+    <main className={styles.main}>
+      <h1 className={styles.title}>주문서</h1>
+      <div className={styles.grid}>
+        <div className={styles.left}>
           <OrderItemList items={items} />
           <ShippingForm
             form={form}
@@ -70,7 +71,7 @@ export default function OrderClient({
             setErrors={setErrors}
           />
         </div>
-        <div className="col-span-1">
+        <div className={styles.right}>
           <PaymentSummary
             totalPrice={totalPrice}
             validate={validate}
