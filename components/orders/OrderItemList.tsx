@@ -7,7 +7,15 @@ export default function OrderItemList({ items }: { items: OrderItem[] }) {
       {items.map((item) => (
         <div key={item.product_id} className="mt-3 flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center bg-gray-200 text-xs text-gray-500">
-            사진
+            {item.image_url ? (
+              <img
+                src={item.image_url}
+                alt={item.product_name}
+                className="size-full object-cover"
+              />
+            ) : (
+              "사진"
+            )}
           </div>
           <div className="flex-1">
             <p className="font-semibold">{item.product_name}</p>

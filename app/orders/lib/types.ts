@@ -5,6 +5,7 @@ export type OrderItem = {
   quantity: number;
   unit_price: number;
   volume_ml: number;
+  image_url: string | null;
 };
 
 export type OrderUser = {
