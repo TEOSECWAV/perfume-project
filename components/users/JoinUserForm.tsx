@@ -18,6 +18,8 @@ export default function Join({ action }: UserFormProps) {
   const [passwordConfirmMessage, setPasswordConfirmMessage] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [addressDetail, setAddressDetail] = useState("");
   return (
     <main className={styles.wrapper}>
       <section className={styles.card}>
@@ -153,18 +155,50 @@ export default function Join({ action }: UserFormProps) {
               type="tel"
               autoComplete="tel"
               placeholder="01000000000"
-              minLength={11}
+              maxLength={11}
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => {
+                const result = e.target.value.replace(/[^0-9]/g, "");
+                setPhone(result);
+              }}
               className={styles.input}
-              required
             />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="address" className={styles.label}>
+              주소
+            </label>
+            <div className={styles.addressGroup}>
+              <input
+                id="address"
+                name="address"
+                type="text"
+                autoComplete="address-line1"
+                placeholder="기본 주소"
+                className={styles.input}
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+              />
+              <input
+                id="addressDetail"
+                name="addressDetail"
+                type="text"
+                autoComplete="address-line2"
+                placeholder="상세 주소 (동, 호수)"
+                className={styles.input}
+                value={addressDetail}
+                onChange={(e) => setAddressDetail(e.target.value)}
+              />
+            </div>
           </div>
           <p className={styles.error}>{state}</p>
           <button
             type="submit"
             className={styles.button}
-            disabled={!emailChecked || !name || !password || !passwordConfirm || !phone ? true : false}
+            disabled={
+              !emailChecked || !name || !password || !passwordConfirm || phone.length !== 11 || !address ? true : false
+            }
           >
             가입하기
           </button>
@@ -172,7 +206,7 @@ export default function Join({ action }: UserFormProps) {
 
         <p className={styles.footer}>
           이미 계정이 있으신가요?
-          <a href={"/"} className={styles.link}>
+          <a href={"/users"} className={styles.link}>
             로그인
           </a>
         </p>
