@@ -1,0 +1,6 @@
+@reference "../app/globals.css";
+
+.footer {
+  @apply bg-[#303b32] px-[7%] py-[35px] text-[14px] text-[#faf7ee];
+  font-family: Arial, sans-serif;
+}

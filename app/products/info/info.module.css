@@ -1,0 +1,199 @@
+@reference "../../globals.css";
+
+.page {
+  @apply bg-white text-[#292929] break-keep;
+}
+
+.container {
+  @apply mx-auto w-[89%] max-w-[1080px];
+}
+
+.page button {
+  @apply cursor-pointer transition-colors disabled:cursor-default;
+}
+
+.page h2 {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.page h3 {
+  @apply text-lg font-bold;
+}
+
+.breadcrumb {
+  @apply py-6 text-sm text-neutral-500;
+}
+
+.breadcrumb a:hover {
+  @apply underline;
+}
+
+.overview {
+  @apply grid items-start gap-8 pb-10 md:grid-cols-2;
+}
+
+.photo, .thumbnail {
+  @apply grid aspect-square place-items-center bg-[#d9d9d9] text-neutral-500;
+}
+
+.details {
+  @apply text-neutral-600;
+}
+
+.details h1 {
+  @apply my-3 text-3xl font-bold tracking-tight text-neutral-800;
+}
+
+.price {
+  @apply mb-2 flex items-center gap-3;
+}
+
+.price strong {
+  @apply text-2xl font-bold text-neutral-800;
+}
+
+.attributes {
+  @apply my-4 grid grid-cols-[4.5rem_1fr] items-center gap-y-3.5 border-y border-neutral-200 py-4 text-sm;
+}
+
+.attributes dd {
+  @apply font-semibold text-neutral-800;
+}
+
+.attributes span, .noteCard span, .sorts button {
+  @apply inline-block rounded-full border border-neutral-300 px-3 py-1 text-xs font-normal;
+}
+
+.attributes span, .noteCard span {
+  @apply mr-2;
+}
+
+.stepper {
+  @apply flex items-center;
+}
+
+.stepper button, .stepper output {
+  @apply grid h-10 w-10 place-items-center border border-neutral-400;
+}
+
+.stepper button, .like, .row button {
+  @apply rounded-md border border-neutral-500 bg-white hover:bg-neutral-100;
+}
+
+.stepper button:disabled {
+  @apply text-neutral-400;
+}
+
+.stepper output {
+  @apply w-11 border-x-0;
+}
+
+.total {
+  @apply mb-3 flex items-center justify-between text-sm;
+}
+
+.total strong {
+  @apply text-xl text-neutral-800;
+}
+
+.actions {
+  @apply grid grid-cols-[1fr_4rem] gap-x-1.5 gap-y-4 text-sm font-bold;
+}
+
+.actions button {
+  @apply h-12 rounded-md;
+}
+
+.cart {
+  @apply bg-[#333] text-white hover:bg-black;
+}
+
+.like {
+  @apply text-2xl;
+}
+
+.like[data-selected="true"] {
+  @apply text-[#e95f59];
+}
+
+.buy {
+  @apply col-span-full bg-[#e96560] text-white hover:bg-[#d9534e];
+}
+
+.notice {
+  @apply mt-4 rounded bg-[#fff2a4] px-3 py-2 text-xs leading-relaxed text-neutral-800;
+}
+
+.notes {
+  @apply bg-[#f5f5f5] py-12;
+}
+
+.noteGrid {
+  @apply mt-6 grid gap-5 md:grid-cols-3;
+}
+
+.noteCard {
+  @apply rounded-lg bg-white p-5 lg:p-6;
+}
+
+.noteCard p {
+  @apply mt-1 mb-2 text-sm text-neutral-500;
+}
+
+.recommendations {
+  @apply py-12;
+}
+
+.recommendations h2 + p {
+  @apply mt-5 text-neutral-600;
+}
+
+.sorts {
+  @apply my-6 flex flex-wrap gap-2;
+}
+
+.sorts button[data-selected="true"] {
+  @apply border-[#333] bg-[#333] text-white;
+}
+
+.list {
+  @apply grid gap-6;
+}
+
+.row {
+  @apply grid grid-cols-[auto_1fr] items-center gap-3 rounded-lg bg-[#f5f5f5] p-4 text-sm;
+}
+
+.row > strong {
+  @apply col-span-full text-xl;
+}
+
+.thumbnail {
+  @apply row-start-2 w-20;
+}
+
+.row p, .score {
+  @apply text-xs leading-relaxed text-neutral-600;
+}
+
+.score strong {
+  @apply block text-2xl text-neutral-800;
+}
+
+.row button {
+  @apply col-span-full min-h-11 px-3 font-semibold;
+}
+
+@media (min-width: 860px) {
+  .row {
+    @apply grid-cols-[3rem_10%_1.65fr_1fr_1.3fr_14%] px-5;
+  }
+
+  .thumbnail {
+    @apply row-auto w-full;
+  }
+
+  .row > strong, .row button {
+    @apply col-auto;
+  }
+}

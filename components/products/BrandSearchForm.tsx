@@ -3,7 +3,7 @@
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import ProductCardForm from "@/components/products/ProductCardForm";
 import { families, type Product } from "@/app/products/product";
-import styles from "@/app/products/brand/brand.module.css";
+import styles from "@/components/products/BrandSearchForm.module.css";
 
 const seasons = ["봄", "여름", "가을", "겨울"];
 const seasonalFamilies = [
@@ -103,13 +103,13 @@ export default function BrandSearchForm({ products }: { products: Product[] }) {
     }
 
     const filterFields = groups.map(({ name, hint, items }) => (
-        <fieldset key={name}>
-            <legend>
-                {name} {hint && <small>{hint}</small>}
+        <fieldset className={styles.filterGroup} key={name}>
+            <legend className={styles.legend}>
+                {name} {hint && <small className={styles.hint}>{hint}</small>}
             </legend>
             {items.map((value) => (
-                <label key={value}>
-                    <input type="checkbox" checked={filters[name]?.includes(value) ?? false} onChange={() => toggle(name, value)} />
+                <label className={styles.option} key={value}>
+                    <input className={styles.checkbox} type="checkbox" checked={filters[name]?.includes(value) ?? false} onChange={() => toggle(name, value)} />
                     {value}
                 </label>
             ))}
@@ -131,29 +131,33 @@ export default function BrandSearchForm({ products }: { products: Product[] }) {
         <>
             <section className={styles.hero}>
                 <div className={styles.inner}>
-                    <h1>{title}</h1>
-                    <form onSubmit={handleSearch}>
+                    <h1 className={styles.title}>{title}</h1>
+                    <form className={styles.searchForm} onSubmit={handleSearch}>
                         <input
+                            className={styles.searchInput}
                             autoFocus
                             type="search"
-                            aria-label="향수 이름 또는 브랜드"
                             placeholder="향수 이름이나 브랜드를 검색해 보세요"
                             value={input}
                             onChange={(event) => setInput(event.target.value)}
                         />
-                        <button>검색</button>
+                        <button className={styles.searchButton}>검색</button>
                     </form>
                 </div>
             </section>
             <div className={styles.layout}>
-                <aside aria-label="상품 필터" className={styles.filters}>
+                <aside className={styles.filters}>
                     {filterFields}
-                    <button onClick={resetFilters}>필터 초기화</button>
+                    <button className={styles.resetButton} onClick={resetFilters}>
+                        필터 초기화
+                    </button>
                 </aside>
-                <section aria-label="향수 목록">
+                <section>
                     <div className={styles.toolbar}>
-                        <strong aria-live="polite">{results.length}개</strong>
-                        <select aria-label="상품 정렬" value={sort} onChange={handleSort}>
+                        <strong className={styles.count}>
+                            {results.length}개
+                        </strong>
+                        <select className={styles.sort} value={sort} onChange={handleSort}>
                             <option value="unit">ml당 낮은 가격순</option>
                             <option value="price">낮은 가격순</option>
                             <option value="name">이름순</option>
@@ -162,16 +166,16 @@ export default function BrandSearchForm({ products }: { products: Product[] }) {
                     <div className={styles.cards}>{productCards}</div>
                     {!results.length && <p className={styles.empty}>검색 결과가 없어요. 검색어나 필터를 바꿔 보세요.</p>}
                     {pages > 1 && (
-                        <nav aria-label="결과 페이지" className={styles.pages}>
-                            <button disabled={page === 1} onClick={() => setPage(page - 1)}>
+                        <nav className={styles.pages}>
+                            <button className={styles.pageButton} disabled={page === 1} onClick={() => setPage(page - 1)}>
                                 이전
                             </button>
                             {pageNumbers.map((number) => (
-                                <button key={number} aria-current={number === page ? "page" : undefined} onClick={() => setPage(number)}>
+                                <button className={styles.pageButton} key={number} data-current={number === page ? "page" : undefined} onClick={() => setPage(number)}>
                                     {number}
                                 </button>
                             ))}
-                            <button disabled={page === pages} onClick={() => setPage(page + 1)}>
+                            <button className={styles.pageButton} disabled={page === pages} onClick={() => setPage(page + 1)}>
                                 다음
                             </button>
                         </nav>
