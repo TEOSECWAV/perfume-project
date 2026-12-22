@@ -68,7 +68,7 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           name="address"
           type="text"
           autoComplete="address-line1"
-          placeholder="기본 주소"
+          placeholder="주소 (예: 서울시 강남구 테헤란로 000)"
           className={styles.input}
           value={address}
           onChange={(e) => setAddress(e.target.value)}
@@ -78,7 +78,7 @@ export default function UpdateUser({ user, action }: UserInfoProps) {
           name="addressDetail"
           type="text"
           autoComplete="address-line2"
-          placeholder="상세 주소 (동, 호수)"
+          placeholder="상세 주소 (예: 000동 000호)"
           className={styles.input}
           value={addressDetail ?? ""}
           onChange={(e) => setAddressDetail(e.target.value)}
