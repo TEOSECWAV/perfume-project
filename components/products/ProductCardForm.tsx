@@ -46,8 +46,8 @@ export default function ProductCardForm({ product: p, quantity, liked, onAdd, on
             </p>
             {p.price !== null && p.volume !== null && p.volume > 0 && <p>ml당 {won(Math.round(p.price / p.volume))}원</p>}
             <div className={styles.actions}>
-                <button className={styles.addButton} disabled={p.soldOut} onClick={onAdd}>
-                    {p.soldOut ? "품절" : quantity ? `담김 · ${quantity}` : "장바구니"}
+                <button className={styles.addButton} disabled={p.soldOut}>
+                    {p.soldOut ? "품절" : "장바구니"}
                 </button>
                 <button className={styles.likeButton} onClick={onLike}>
                     {liked ? "♥" : "♡"}
