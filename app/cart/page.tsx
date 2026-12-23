@@ -1,7 +1,7 @@
-import { getCart } from "./action";
+import { getCart, getRecent } from "./action";
 import CartView from "./CartView";
 
 export default async function CartPage() {
-  const cartItems = await getCart();
-  return <CartView items={cartItems} />;
+  const [cartItems, recent] = await Promise.all([getCart(), getRecent()]);
+  return <CartView items={cartItems} recent={recent} />;
 }
