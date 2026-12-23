@@ -17,7 +17,7 @@ type CartItem = {
 const SHIPPING_FEE = 0;
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 const outline =
-  "h-10 px-4 bg-white rounded-lg border border-zinc-800 text-zinc-800 text-lg font-bold disabled:opacity-40";
+  "h-10 px-4 shrink-0 whitespace-nowrap bg-white rounded-lg border border-zinc-800 text-zinc-800 text-base sm:text-lg font-bold disabled:opacity-40";
 
 export default function CartView({ items }: { items: CartItem[] }) {
   const router = useRouter();
@@ -44,12 +44,12 @@ export default function CartView({ items }: { items: CartItem[] }) {
   const run = (action: () => Promise<void>) => startTransition(action);
 
   return (
-    <div className="w-full px-20 py-16 bg-white flex flex-col gap-8 text-neutral-800 font-['Noto_Sans_KR']">
+    <div className="w-full px-5 py-10 sm:px-10 lg:px-20 lg:py-16 bg-white flex flex-col gap-8 text-neutral-800 font-['Noto_Sans_KR']">
       <h1 className="text-3xl font-bold">장바구니</h1>
-      <div className="w-full flex items-start gap-10">
-        <div className="flex-1 rounded-xl border border-zinc-300 overflow-hidden">
-          <div className="px-6 py-5 bg-neutral-100 flex justify-between items-center">
-            <label className="flex items-center gap-3 text-lg font-bold">
+      <div className="w-full flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-10">
+        <div className="w-full lg:flex-1 min-w-0 rounded-xl border border-zinc-300 overflow-hidden">
+          <div className="px-4 sm:px-6 py-5 bg-neutral-100 flex flex-wrap justify-between items-center gap-3">
+            <label className="flex items-center gap-3 text-lg font-bold whitespace-nowrap">
               <input
                 type="checkbox"
                 className="size-6"
@@ -89,7 +89,7 @@ export default function CartView({ items }: { items: CartItem[] }) {
           {items.map((item) => (
             <div
               key={item.cart_id}
-              className="px-6 py-5 border-t border-neutral-200 flex items-center gap-4"
+              className="px-4 sm:px-6 py-5 border-t border-neutral-200 flex flex-wrap items-center gap-4"
             >
               <input
                 type="checkbox"
@@ -98,7 +98,7 @@ export default function CartView({ items }: { items: CartItem[] }) {
                 checked={checked.includes(item.cart_id)}
                 onChange={() => toggle(item.cart_id)}
               />
-              <div className="size-28 bg-zinc-300 flex justify-center items-center overflow-hidden">
+              <div className="size-20 sm:size-28 shrink-0 bg-zinc-300 flex justify-center items-center overflow-hidden">
                 {item.image_url ? (
                   <img
                     src={item.image_url}
@@ -109,7 +109,7 @@ export default function CartView({ items }: { items: CartItem[] }) {
                   <span className="text-neutral-500 text-xl">사진</span>
                 )}
               </div>
-              <div className="w-56 flex flex-col gap-1.5">
+              <div className="flex-1 min-w-40 flex flex-col gap-1.5">
                 <div className="text-xl font-bold">{item.product_name}</div>
                 <div className="text-neutral-500">
                   {item.brand} · {item.volume_ml}ml
@@ -139,7 +139,7 @@ export default function CartView({ items }: { items: CartItem[] }) {
                   +
                 </button>
               </div>
-              <div className="w-36 text-xl font-bold">
+              <div className="w-32 text-xl font-bold whitespace-nowrap text-right">
                 {won(Number(item.price) * item.quantity)}
               </div>
               <button
@@ -153,7 +153,7 @@ export default function CartView({ items }: { items: CartItem[] }) {
           ))}
         </div>
 
-        <div className="w-96 shrink-0 p-8 bg-neutral-100 rounded-xl flex flex-col gap-5">
+        <div className="w-full lg:w-96 lg:shrink-0 lg:sticky lg:top-8 p-6 sm:p-8 bg-neutral-100 rounded-xl flex flex-col gap-5">
           <h2 className="text-xl font-bold">결제 예정 금액</h2>
           <div className="flex justify-between text-lg">
             <span className="text-zinc-600">상품 금액</span>
