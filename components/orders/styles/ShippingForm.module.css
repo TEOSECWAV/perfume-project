@@ -1,0 +1,26 @@
+@reference "../../../app/globals.css";
+
+.section {
+  @apply mt-6 rounded-lg border p-4;
+}
+
+.title {
+  @apply font-semibold;
+}
+
+.label {
+  @apply mt-3 block text-sm font-semibold;
+}
+
+.input {
+  @apply mt-1 w-full rounded-md border px-3 py-2;
+}
+
+/* 반드시 .input 아래에 둬요 */
+.inputError {
+  @apply border-red-600;
+}
+
+.error {
+  @apply mt-1 text-xs text-red-600;
+}

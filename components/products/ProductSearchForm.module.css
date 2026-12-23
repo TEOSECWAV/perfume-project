@@ -1,0 +1,35 @@
+@reference "../../app/globals.css";
+
+.hero {
+  @apply px-5 py-[clamp(64px,8vw,116px)] text-center [background:radial-gradient(ellipse_at_10%_80%,#dce4cf,transparent_50%),linear-gradient(115deg,#eff0df,#f9f3e9)];
+}
+
+.title {
+  @apply text-[clamp(32px,4vw,58px)] font-[750] tracking-[-.065em];
+}
+
+.description {
+  @apply mt-3.5 mb-[23px] text-[#536051];
+}
+
+.searchForm {
+  @apply m-auto flex max-w-[610px] gap-2;
+}
+
+.searchInput {
+  @apply min-w-0 flex-1 rounded-[5px] border border-[#aab2a4] bg-white p-3.5;
+}
+
+.searchButton {
+  @apply rounded-[5px] bg-[#344b38] px-[30px] text-white;
+}
+
+@media (max-width: 680px) {
+  .description {
+    @apply text-[14px];
+  }
+
+  .searchButton {
+    @apply px-[18px];
+  }
+}

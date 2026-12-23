@@ -1,0 +1,81 @@
+@reference "../../../globals.css";
+
+/* 테스트용 바깥 틀 (마이페이지로 옮기면 지워요) */
+.page {
+  @apply mx-auto w-full max-w-3xl p-6;
+}
+
+.back {
+  @apply mb-3 inline-block text-sm font-semibold text-neutral-700 hover:text-neutral-900;
+}
+
+.title {
+  @apply mb-6 text-2xl font-bold text-neutral-900;
+}
+
+/* 날짜 · 주문번호 줄 */
+.head {
+  @apply mb-4 flex items-center justify-between;
+}
+
+.orderInfo {
+  @apply flex gap-3 font-bold text-neutral-900;
+}
+
+.badge {
+  @apply rounded-full bg-neutral-800 px-4 py-1 text-sm font-semibold text-white;
+}
+/* 회색 카드 */
+.card {
+  @apply rounded-2xl bg-neutral-100 p-7;
+}
+
+.items {
+  @apply flex flex-col gap-4;
+}
+
+.itemRow {
+  @apply flex items-center gap-4;
+}
+
+.thumb {
+  @apply flex size-14 shrink-0 items-center justify-center overflow-hidden bg-gray-300 text-xs text-gray-500;
+}
+
+.thumbImg {
+  @apply size-full object-cover;
+}
+
+.itemText {
+  @apply min-w-0 flex-1 text-neutral-800;
+}
+
+.itemPrice {
+  @apply font-bold text-neutral-900;
+}
+
+/* 받는 사람 / 배송지 / 결제 금액 */
+.summary {
+  @apply mt-6 flex flex-col gap-2 border-t border-gray-300 pt-4;
+}
+
+.summaryRow {
+  @apply flex items-center justify-between gap-4;
+}
+
+.summaryLabel {
+  @apply shrink-0 text-neutral-700;
+}
+
+.summaryValue {
+  @apply min-w-0 wrap-break-word text-right font-bold text-neutral-900;
+}
+
+.totalValue {
+  @apply text-2xl;
+}
+
+/* 아래 버튼 */
+.listButton {
+  @apply mx-auto mt-8 block w-full max-w-sm rounded-lg bg-neutral-800 py-3.5 text-center font-bold text-white transition-colors hover:bg-neutral-700;
+}

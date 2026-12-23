@@ -1,0 +1,48 @@
+@reference "../../app/globals.css";
+
+.photo {
+  @apply grid aspect-[1.45] place-items-center overflow-hidden bg-[linear-gradient(145deg,#faf7ee,color-mix(in_srgb,var(--tint)_50%,white))];
+}
+
+.productImage {
+  @apply h-full w-full object-contain;
+}
+
+.bottle {
+  @apply relative mt-[8%] grid h-[54%] w-[31%] items-center rounded-[12%_12%_8%_8%] border-2 border-[#fff9] bg-[linear-gradient(95deg,#fff9,var(--tint)_14%,#fff8_72%,var(--tint))] shadow-[6px_9px_10px_#35332222];
+}
+
+.bottle::before {
+  content: "";
+  @apply absolute bottom-full left-[27%] h-[26%] w-[45%] rounded-[2px] bg-[linear-gradient(90deg,#32332c,#605d51,#303129)];
+}
+
+.bottleLabel {
+  @apply bg-[#faf7ea] py-[8%] text-center [font:6px_Georgia] tracking-[.08em] text-[#414437];
+}
+
+.brand {
+  @apply mt-[3px] block [font:italic_clamp(9px,1vw,16px)_Georgia];
+}
+
+.actions {
+  @apply mt-2.5 flex gap-1.5;
+}
+
+.addButton {
+  @apply rounded-[5px] border border-[#b9c1b4] px-3 py-[7px] flex-1;
+}
+
+.likeButton {
+  @apply rounded-[5px] border border-[#b9c1b4] px-3 py-[7px];
+}
+
+@media (max-width: 680px) {
+  .addButton {
+    @apply px-[7px] text-[13px];
+  }
+
+  .likeButton {
+    @apply px-[7px] text-[13px];
+  }
+}

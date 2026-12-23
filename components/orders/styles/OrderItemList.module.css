@@ -1,0 +1,37 @@
+@reference "../../../app/globals.css";
+
+.section {
+  @apply rounded-lg border p-4;
+}
+
+.title {
+  @apply font-semibold;
+}
+
+.itemRow {
+  @apply mt-3 flex items-center gap-4;
+}
+
+.thumb {
+  @apply flex h-16 w-16 items-center justify-center bg-gray-200 text-xs text-gray-500;
+}
+
+.thumbImg {
+  @apply size-full object-cover;
+}
+
+.info {
+  @apply flex-1;
+}
+
+.name {
+  @apply font-semibold;
+}
+
+.sub {
+  @apply text-sm text-gray-500;
+}
+
+.price {
+  @apply font-semibold;
+}

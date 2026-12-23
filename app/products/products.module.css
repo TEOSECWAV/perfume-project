@@ -1,0 +1,21 @@
+@reference "../globals.css";
+
+.page {
+  @apply bg-[#fffefa] [font-family:Arial,sans-serif] text-[#29372d];
+}
+
+.page button {
+  @apply cursor-pointer;
+}
+
+.page small {
+  @apply mt-3 block text-[#62705b];
+}
+
+.page h3 {
+  @apply text-[19px] font-bold;
+}
+
+.page article p {
+  @apply text-[13px] text-[#576052];
+}

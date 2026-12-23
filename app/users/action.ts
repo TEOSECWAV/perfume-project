@@ -15,7 +15,12 @@ export async function loginUser(_prev: string, formData: FormData): Promise<stri
       email,
       password,
     ]);
+    const withdrawnUser = await pool.query(
+      "SELECT email, password FROM public.users WHERE email = $1 AND password = $2 AND status = $3",
+      [email, password, "ACTIVE"],
+    );
     if ((result.rowCount ?? 0) <= 0) return "이메일 또는 비밀번호가 맞지 않아요";
+    else if ((withdrawnUser.rowCount ?? 0) <= 0) return "이미 탈퇴한 회원입니다";
   } catch (error) {
     console.log(error);
     return "로그인 실패";
