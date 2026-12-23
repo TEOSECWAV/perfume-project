@@ -15,6 +15,8 @@ const formatDate = (d: Date) =>
 
 const STATUS_LABEL: Record<string, string> = {
   PAID: "결제완료",
+  SHIPPING: "배송중",
+  DELIVERD: "배송완료",
 };
 
 export default async function OrderListPage() {
