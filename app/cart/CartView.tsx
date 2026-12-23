@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { changeQuantity, clearCart, removeItems } from "./action";
+import ConfirmModal from "./ConfirmModal";
 
 type CartItem = {
   cart_id: number;
@@ -43,6 +44,54 @@ export default function CartView({ items }: { items: CartItem[] }) {
 
   const run = (action: () => Promise<void>) => startTransition(action);
 
+  // 어떤 삭제를 확인 중인지: 선택 삭제 / 비우기 / 한 개 삭제
+  const [confirmTarget, setConfirmTarget] = useState<
+    | { type: "selected" }
+    | { type: "clear" }
+    | { type: "one"; item: CartItem }
+    | null
+  >(null);
+  const closeConfirm = () => setConfirmTarget(null);
+
+  const modal =
+    confirmTarget?.type === "selected"
+      ? {
+          title: "선택한 향수를 삭제할까요?",
+          description: [
+            `선택한 향수 ${selected.length}개를 장바구니에서 삭제해요.`,
+            "삭제한 뒤에는 되돌릴 수 없어요.",
+          ],
+          action: () => removeItems(selectedIds),
+        }
+      : confirmTarget?.type === "clear"
+        ? {
+            title: "장바구니를 비울까요?",
+            description: [
+              `담긴 향수 ${items.length}개를 모두 삭제해요.`,
+              "삭제한 뒤에는 되돌릴 수 없어요.",
+            ],
+            action: clearCart,
+          }
+        : confirmTarget?.type === "one"
+          ? {
+              title: "이 향수를 삭제할까요?",
+              description: [
+                `${confirmTarget.item.product_name}을(를) 장바구니에서 삭제해요.`,
+                "삭제한 뒤에는 되돌릴 수 없어요.",
+              ],
+              action: () => removeItems([confirmTarget.item.cart_id]),
+            }
+          : null;
+
+  const confirmDelete = () => {
+    if (!modal) return;
+    const action = modal.action;
+    run(async () => {
+      await action();
+      closeConfirm();
+    });
+  };
+
   return (
     <div className="w-full px-5 py-10 sm:px-10 lg:px-20 lg:py-16 bg-white flex flex-col gap-8 text-neutral-800 font-['Noto_Sans_KR']">
       <h1 className="text-3xl font-bold">장바구니</h1>
@@ -64,16 +113,14 @@ export default function CartView({ items }: { items: CartItem[] }) {
               <button
                 className={outline}
                 disabled={isPending || selected.length === 0}
-                onClick={() => run(() => removeItems(selectedIds))}
+                onClick={() => setConfirmTarget({ type: "selected" })}
               >
                 선택 삭제
               </button>
               <button
                 className={outline}
                 disabled={isPending || items.length === 0}
-                onClick={() => {
-                  if (confirm("장바구니를 모두 비울까요?")) run(clearCart);
-                }}
+                onClick={() => setConfirmTarget({ type: "clear" })}
               >
                 장바구니 비우기
               </button>
@@ -145,7 +192,7 @@ export default function CartView({ items }: { items: CartItem[] }) {
               <button
                 className={outline}
                 disabled={isPending}
-                onClick={() => run(() => removeItems([item.cart_id]))}
+                onClick={() => setConfirmTarget({ type: "one", item })}
               >
                 삭제
               </button>
@@ -179,6 +226,15 @@ export default function CartView({ items }: { items: CartItem[] }) {
           </button>
         </div>
       </div>
+
+      <ConfirmModal
+        open={modal !== null}
+        title={modal?.title ?? ""}
+        description={modal?.description ?? []}
+        pending={isPending}
+        onConfirm={confirmDelete}
+        onClose={closeConfirm}
+      />
     </div>
   );
 }
