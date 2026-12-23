@@ -17,7 +17,7 @@ type CartItem = {
 const SHIPPING_FEE = 0;
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 const outline =
-  "h-10 px-4 bg-white rounded-lg border border-zinc-800 text-zinc-800 text-lg font-bold disabled:opacity-40";
+  "h-10 px-4 bg-white rounded-lg border border-zinc-800 text-zinc-800 text-lg font-bold disabled:opacity-40 overflow-hidden";
 
 export default function CartView({ items }: { items: CartItem[] }) {
   const router = useRouter();
@@ -44,11 +44,11 @@ export default function CartView({ items }: { items: CartItem[] }) {
   const run = (action: () => Promise<void>) => startTransition(action);
 
   return (
-    <div className="w-full px-20 py-16 bg-white flex flex-col gap-8 text-neutral-800 font-['Noto_Sans_KR']">
-      <h1 className="text-3xl font-bold">장바구니</h1>
-      <div className="w-full flex items-start gap-10">
-        <div className="flex-1 rounded-xl border border-zinc-300 overflow-hidden">
-          <div className="px-6 py-5 bg-neutral-100 flex justify-between items-center">
+    <div className="w-full px-4 py-8 sm:px-8 lg:px-10 lg:py-16 xl:px-20 bg-white flex flex-col gap-6 lg:gap-8 text-neutral-800 font-['Noto_Sans_KR']">
+      <h1 className="text-2xl sm:text-3xl font-bold">장바구니</h1>
+      <div className="w-full flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
+        <div className="w-full min-w-0 lg:flex-1 rounded-xl border border-zinc-300 overflow-hidden">
+          <div className="px-4 py-4 sm:px-6 sm:py-5 bg-neutral-100 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <label className="flex items-center gap-3 text-lg font-bold">
               <input
                 type="checkbox"
@@ -89,16 +89,16 @@ export default function CartView({ items }: { items: CartItem[] }) {
           {items.map((item) => (
             <div
               key={item.cart_id}
-              className="px-6 py-5 border-t border-neutral-200 flex items-center gap-4"
+              className="px-4 py-4 sm:px-6 sm:py-5 border-t border-neutral-200 flex flex-wrap items-center gap-x-3 gap-y-4 2xl:flex-nowrap 2xl:gap-4"
             >
               <input
                 type="checkbox"
-                className="size-6"
+                className="size-6 shrink-0"
                 aria-label={`${item.product_name} 선택`}
                 checked={checked.includes(item.cart_id)}
                 onChange={() => toggle(item.cart_id)}
               />
-              <div className="size-28 bg-zinc-300 flex justify-center items-center overflow-hidden">
+              <div className="size-20 sm:size-28 shrink-0 bg-zinc-300 flex justify-center items-center overflow-hidden">
                 {item.image_url ? (
                   <img
                     src={item.image_url}
@@ -109,8 +109,10 @@ export default function CartView({ items }: { items: CartItem[] }) {
                   <span className="text-neutral-500 text-xl">사진</span>
                 )}
               </div>
-              <div className="w-56 flex flex-col gap-1.5">
-                <div className="text-xl font-bold">{item.product_name}</div>
+              <div className="min-w-0 flex-1 flex flex-col gap-1.5 2xl:w-56 2xl:flex-none">
+                <div className="text-lg sm:text-xl font-bold wrap-break-word">
+                  {item.product_name}
+                </div>
                 <div className="text-neutral-500">
                   {item.brand} · {item.volume_ml}ml
                 </div>
@@ -118,42 +120,44 @@ export default function CartView({ items }: { items: CartItem[] }) {
                   ml당 {won(Math.round(Number(item.price) / item.volume_ml))}
                 </div>
               </div>
-              <div className="flex">
-                <button
-                  className="size-12 rounded-lg border border-zinc-800 text-lg font-bold disabled:opacity-40"
-                  aria-label="수량 줄이기"
-                  disabled={isPending || item.quantity <= 1}
-                  onClick={() => run(() => changeQuantity(item.cart_id, -1))}
-                >
-                  -
-                </button>
-                <div className="w-14 h-12 border border-neutral-400 flex justify-center items-center text-lg font-bold">
-                  {item.quantity}
+              <div className="w-full flex items-center justify-between gap-3 2xl:contents">
+                <div className="flex">
+                  <button
+                    className="size-12 rounded-lg border border-zinc-800 text-lg font-bold disabled:opacity-40"
+                    aria-label="수량 줄이기"
+                    disabled={isPending || item.quantity <= 1}
+                    onClick={() => run(() => changeQuantity(item.cart_id, -1))}
+                  >
+                    -
+                  </button>
+                  <div className="w-14 h-12 border border-neutral-400 flex justify-center items-center text-lg font-bold">
+                    {item.quantity}
+                  </div>
+                  <button
+                    className="size-12 rounded-lg border border-zinc-800 text-lg font-bold disabled:opacity-40"
+                    aria-label="수량 늘리기"
+                    disabled={isPending}
+                    onClick={() => run(() => changeQuantity(item.cart_id, 1))}
+                  >
+                    +
+                  </button>
+                </div>
+                <div className="text-lg sm:text-xl font-bold 2xl:w-36">
+                  {won(Number(item.price) * item.quantity)}
                 </div>
                 <button
-                  className="size-12 rounded-lg border border-zinc-800 text-lg font-bold disabled:opacity-40"
-                  aria-label="수량 늘리기"
+                  className={outline}
                   disabled={isPending}
-                  onClick={() => run(() => changeQuantity(item.cart_id, 1))}
+                  onClick={() => run(() => removeItems([item.cart_id]))}
                 >
-                  +
+                  삭제
                 </button>
               </div>
-              <div className="w-36 text-xl font-bold">
-                {won(Number(item.price) * item.quantity)}
-              </div>
-              <button
-                className={outline}
-                disabled={isPending}
-                onClick={() => run(() => removeItems([item.cart_id]))}
-              >
-                삭제
-              </button>
             </div>
           ))}
         </div>
 
-        <div className="w-96 shrink-0 p-8 bg-neutral-100 rounded-xl flex flex-col gap-5">
+        <div className="w-full lg:w-80 xl:w-96 lg:shrink-0 p-6 xl:p-8 bg-neutral-100 rounded-xl flex flex-col gap-5">
           <h2 className="text-xl font-bold">결제 예정 금액</h2>
           <div className="flex justify-between text-lg">
             <span className="text-zinc-600">상품 금액</span>
